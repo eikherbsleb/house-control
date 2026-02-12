@@ -1,0 +1,46 @@
+Action done 2026-02-11 connected to LAN HTK59 via Putty connection from laptop
+
+RevPi brugernavn:pi password:amgbp3
+
+Setup RevPi (RevPi180216) for Home Assistant:
+    1. Installér Home Assistant på RevPi (Docker‑metoden)
+        TRIN 1 — Installér Docker & Docker Compose
+            sudo apt update
+            sudo apt install -y docker.io docker-compose
+            sudo systemctl enable docker
+            sudo systemctl start docker
+        TRIN 2 — Opret mappe til Home Assistant
+            mkdir -p ~/homeassistant
+            cd ~/homeassistant
+        TRIN 3 — Opret docker-compose.yml
+            nano docker-compose.yml
+                version: "3.9"
+
+                services:
+                homeassistant:
+                    container_name: homeassistant
+                    image: ghcr.io/home-assistant/home-assistant:stable
+                    network_mode: host
+                    privileged: true
+                    devices:
+                    - /dev/ttyUSB0:/dev/ttyUSB0
+                    restart: unless-stopped
+                    volumes:
+                    - ./config:/config
+                    - /etc/localtime:/etc/localtime:ro
+        TRIN 4 — Start Home Assistant
+            sodu docker-compose up -d
+    2. Pbne port 8123 i RevPi firewall
+        sudo firewall-cmd --add-port=8123/tcp --zone=public
+        sudo firewall-cmd --add-port=8123/tcp --zone=public --permanent
+        sudo firewall-cmd --reload
+
+
+
+Home Assistant bruger konto:
+    Navn: Eik Herbsleb
+    Brugernavn: eik.Herbsleb
+    Adgangskode: HomeAssistantPassword1231
+
+Giv SkyConnect usb til zigBee adaptoren et fast navn
+    sudo nano /etc/udev/rules.d/99-skyconnect.rules
