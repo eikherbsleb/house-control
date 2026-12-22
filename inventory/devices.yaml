@@ -1,0 +1,10 @@
+# Home-control devices
+- id: home-assistant-main
+  name: Home Assistant main unit
+  device: Raspberry Pi 5
+  hostname: homeassistant
+  role: Home Assistant server
+  network:
+    interface: Ethernet
+    address: 192.168.86.44
+    address_status: DHCP reservation confirmed in Google Home

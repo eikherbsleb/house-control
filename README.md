@@ -1,41 +1,130 @@
-"# house-control" 
+# House Control
 
-This repo have the purpose to contain files related to my privat home control base on Home Assistant.
+This repository contains the documentation, configuration, scripts, and operational information for the private house-control system based on [Home Assistant](https://www.home-assistant.io/).
 
-I prefer the following configuration:
-- Home Assistant SW running on a dedicated Raspberry Pi 5, 4GB RAM (Main Unit)
-- SigBee USB adaptor connected to the main unit, for access to wireless devices in the house
-- Optional soorage HDD drive connected to the Main Unit
-- The Home Assistan shall also enable control acces via mobile phone
-- The house have several wired connection to various components:
-    - push buttons
-    - on/off valves for radistors
-    - telestat units for floor heating
-- RevPi Core SE 8GB controller (IO unit) for digital and analog inout and output
-- I like this repo to include all house control related information:
-    - Source of SW to complete rebuild
-    - Script for various setup
-    - How to do description
-    - House cable connection
-    - House components and location and interfaces
-- HMI for non-mobile app based home assistant interaction (future option)
-- 
+The goal is to make the system easy to rebuild, operate, maintain, back up, and hand over to another person.
 
-RS:
-- Easy to understand control methods, so everybody visiting the house can act as user
-- Easy to take over the system if we decide to hand-over/sell the house to otehr people
-- Automatic operation log
-- Automatic backup or easy to make a backup of source and operation log
-- 
+## System overview
 
+| Unit | Purpose |
+| --- | --- |
+| Main unit | A dedicated Raspberry Pi 5 with 4 GB RAM running Home Assistant |
+| Wireless interface | A Zigbee USB adapter for wireless devices in the house |
+| IO unit | A Revolution Pi Core SE 8 GB for digital and analog inputs and outputs |
+| Storage | An optional HDD connected to the main unit |
 
+The house also contains wired connections to:
 
+- Push buttons
+- On/off valves for radiator control
+- Thermostat units for floor heating
 
-Action and decision to do:
-- Decide repo folder setup
-- Decide network config, dedicated LAN for home control network or use the existing LAN
-- Decide IP address
-- Setup Main unit
-- Setup RevPi
-- Setup connection between Main unit and IO unit
-- 
+Mobile access is provided through the Home Assistant interface. A separate non-mobile HMI is a future option.
+
+## Repository contents
+
+The repository should collect:
+
+- Home Assistant configuration and source data needed for a complete rebuild
+- Installation and maintenance scripts
+- Hardware and network setup instructions
+- Cable and terminal connection documentation
+- A component and interface inventory
+- Device locations and physical installation details
+- Operation logs and backup information
+
+## Folder structure
+
+```text
+house-control/
+├── README.md
+├── .gitignore
+├── docs/
+│   ├── README.md
+│   ├── architecture.md
+│   ├── handover.md
+│   ├── network.md
+│   └── hmi.md
+├── hardware/
+│   ├── README.md
+│   ├── main-unit/
+│   ├── io-unit/
+│   ├── zigbee/
+│   └── components/
+├── wiring/
+│   ├── README.md
+│   ├── diagrams/
+│   ├── cable-list.md
+│   └── connection-table.md
+├── inventory/
+│   ├── README.md
+│   ├── devices.yaml
+│   ├── locations.yaml
+│   └── interfaces.yaml
+├── home-assistant/
+│   ├── README.md
+│   ├── configuration/
+│   └── packages/
+├── revpi/
+│   ├── README.md
+│   ├── app/
+│   ├── setup/
+│   ├── docker/
+│   └── io-config/
+├── scripts/
+│   ├── README.md
+│   ├── install/
+│   ├── backup/
+│   ├── restore/
+│   └── maintenance/
+├── tests/
+│   ├── README.md
+│   ├── configuration/
+│   ├── communication/
+│   └── io/
+├── operations/
+│   ├── README.md
+│   ├── procedures/
+│   ├── troubleshooting.md
+│   ├── logs/
+│   └── backup-strategy.md
+└── assets/
+    ├── README.md
+    └── photos/
+```
+
+Each major folder contains a `README.md` that describes its purpose and contents.
+
+## Requirements
+
+- Control methods must be easy to understand for everyone visiting the house.
+- Documentation must make takeover or sale of the house straightforward.
+- Operation should be logged automatically where practical.
+- Source, configuration, and operation logs must be backed up automatically or with a simple documented procedure.
+
+## Existing documentation
+
+- [Documentation](docs/)
+- [Hardware](hardware/)
+- [Wiring](wiring/)
+- [Inventory](inventory/)
+- [Home Assistant](home-assistant/)
+- [Revolution Pi](revpi/)
+- [Scripts](scripts/)
+- [Tests](tests/)
+- [Operations](operations/)
+- [Assets](assets/)
+- [RevPi setup area](revpi/setup/)
+
+## Action list
+
+- [x] Finalize the repository folder structure
+- [ ] Decide whether home control uses a dedicated LAN or the existing LAN
+- [ ] Define the network IP address plan
+- [ ] Set up the main unit
+- [ ] Set up the Revolution Pi
+- [ ] Configure communication between the main unit and IO unit
+- [ ] Document connected components and cable connections
+- [ ] Define the backup and restore procedure
+- [ ] Add an operation-log procedure
+- [ ] Evaluate a future HMI for non-mobile interaction
