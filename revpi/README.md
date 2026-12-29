@@ -8,7 +8,10 @@ This folder contains Revolution Pi software and I/O configuration.
 - `io-config/` - Digital and analog I/O configuration
 - `revpi_setup.py` - Check, back up and compare the configuration
 - `revpi_config.yaml` - Settings and expected modules
-- `tests/` - Unit tests for the utility
+- `io_test.py` - [Set and read inputs and outputs](#io-test-script)
+- `io_agent.py` - Part of the I/O test that runs on the RevPi
+- `io_test.yaml` - Steps for the I/O test
+- `tests/` - Unit tests for both scripts
 
 ## Configuration utility
 
@@ -78,9 +81,39 @@ save it as the start configuration and reset the driver. Confirm with
 - A PiCtory virtual device is reported as a problem, because it is not listed
   as an expected physical module.
 
-### Tests
+## I/O test script
 
-No RevPi hardware is needed:
+`io_test.py` runs the read, set and wait steps in `io_test.yaml`. **It switches
+real outputs**, so keep field loads disconnected, and do not run it while other
+software controls the same outputs.
+
+From this folder on your computer:
+
+```powershell
+python io_test.py
+python io_test.py other.yaml
+```
+
+The steps run on your computer. One SSH connection, using the settings in
+`revpi_config.yaml`, reads and sets the I/O; SSH asks for the password. Nothing
+is copied to the RevPi: `io_agent.py` is sent over the connection and runs only
+while the test does.
+
+The computer needs PyYAML and the OpenSSH client. The RevPi needs
+`revpimodio2`; if the script reports it missing, run
+`sudo apt install python3-revpimodio2` there.
+
+The script lists the outputs and asks before switching them; `--yes` skips the
+question. An unknown name or invalid value stops it before anything is switched.
+
+The outputs it set are put back to their earlier state when it finishes. If it
+fails, is stopped with Ctrl+C or loses contact, the RevPi does this itself, at
+the latest 15 seconds after it last heard from the computer. A RevPi power loss
+or forced kill of the agent prevents this.
+
+## Tests
+
+No RevPi hardware is needed. Install the requirements first:
 
 ```powershell
 python -m unittest discover -s tests -p "test_*.py"

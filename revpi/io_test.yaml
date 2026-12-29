@@ -1,0 +1,157 @@
+# Test steps for io_test.py: every input and output on all modules.
+# DISCONNECT ALL FIELD LOADS: every output is switched, including the outputs
+# planned for the water tap valves.
+#
+# Names are the ones in PiCtory on the RevPi. The comments show the devices
+# proposed in wiring/connection-table.md. The Core SE has no I/O terminals.
+#
+# Steps run in order:
+#   read: [name, ...]        print inputs or outputs
+#   set:  {name: value, ...} set outputs; true/false, or mV for analog
+#   wait: seconds
+
+# Number of times to run all steps.
+repeat: 1
+
+steps:
+  # ---- Inputs ----
+  # DIO 1
+  - read: [I_1, I_2, I_3, I_4, I_5, I_6, I_7, I_8, I_9, I_10, I_11, I_12, I_13, I_14]
+  # DIO 2
+  - read: [I_1_i04, I_2_i04, I_3_i04, I_4_i04, I_5_i04, I_6_i04, I_7_i04,
+           I_8_i04, I_9_i04, I_10_i04, I_11_i04, I_12_i04, I_13_i04, I_14_i04]
+  # MIO digital
+  - read: [DigitalInput_1, DigitalInput_2, DigitalInput_3, DigitalInput_4]
+  # MIO analog, mV
+  - read: [AnalogInput_1, AnalogInput_2, AnalogInput_3, AnalogInput_4,
+           AnalogInput_5, AnalogInput_6, AnalogInput_7, AnalogInput_8]
+
+  # ---- DIO 1 outputs, one at a time ----
+  - set: {O_1: true}      # light_rum1
+  - wait: 1
+  - set: {O_1: false}
+  - set: {O_2: true}      # light_rum2
+  - wait: 1
+  - set: {O_2: false}
+  - set: {O_3: true}      # light_rum3
+  - wait: 1
+  - set: {O_3: false}
+  - set: {O_4: true}      # light_koekken
+  - wait: 1
+  - set: {O_4: false}
+  - set: {O_5: true}      # light_alrum
+  - wait: 1
+  - set: {O_5: false}
+  - set: {O_6: true}      # light_stue
+  - wait: 1
+  - set: {O_6: false}
+  - set: {O_7: true}      # light_sovevaer
+  - wait: 1
+  - set: {O_7: false}
+  - set: {O_8: true}      # light_boernebad
+  - wait: 1
+  - set: {O_8: false}
+  - set: {O_9: true}      # light_voksenbad
+  - wait: 1
+  - set: {O_9: false}
+  - set: {O_10: true}     # light_entre
+  - wait: 1
+  - set: {O_10: false}
+  - set: {O_11: true}     # light_bryggers
+  - wait: 1
+  - set: {O_11: false}
+  - set: {O_12: true}     # light_vaerksted
+  - wait: 1
+  - set: {O_12: false}
+  - set: {O_13: true}     # fan_boernebad
+  - wait: 1
+  - set: {O_13: false}
+  - set: {O_14: true}     # fan_voksenbad
+  - wait: 1
+  - set: {O_14: false}
+
+  # ---- DIO 2 outputs ----
+  - set: {O_1_i04: true}  # socket_rum1
+  - wait: 1
+  - set: {O_1_i04: false}
+  - set: {O_2_i04: true}  # socket_rum2
+  - wait: 1
+  - set: {O_2_i04: false}
+  - set: {O_3_i04: true}  # socket_rum3
+  - wait: 1
+  - set: {O_3_i04: false}
+  - set: {O_4_i04: true}  # socket_koekken
+  - wait: 1
+  - set: {O_4_i04: false}
+  - set: {O_5_i04: true}  # socket_alrum
+  - wait: 1
+  - set: {O_5_i04: false}
+  - set: {O_6_i04: true}  # socket_stue
+  - wait: 1
+  - set: {O_6_i04: false}
+  - set: {O_7_i04: true}  # socket_sovevaer
+  - wait: 1
+  - set: {O_7_i04: false}
+  - set: {O_8_i04: true}  # socket_boernebad
+  - wait: 1
+  - set: {O_8_i04: false}
+  - set: {O_9_i04: true}  # socket_voksenbad
+  - wait: 1
+  - set: {O_9_i04: false}
+  - set: {O_10_i04: true} # socket_entre
+  - wait: 1
+  - set: {O_10_i04: false}
+  - set: {O_11_i04: true} # valve_tap_front (WATER)
+  - wait: 1
+  - set: {O_11_i04: false}
+  - set: {O_12_i04: true} # valve_tap_back (WATER)
+  - wait: 1
+  - set: {O_12_i04: false}
+  - set: {O_13_i04: true} # light_terrace_west
+  - wait: 1
+  - set: {O_13_i04: false}
+  - set: {O_14_i04: true} # light_terrace_east
+  - wait: 1
+  - set: {O_14_i04: false}
+
+  # ---- MIO digital outputs ----
+  # A channel drives its terminal only if its IO_Mode in PiCtory is an output.
+  # Channel n uses the same terminal as DigitalInput_n.
+  - set: {DigitalOutput_1: true}   # terminal planned for meter_water_cold input
+  - wait: 1
+  - set: {DigitalOutput_1: false}
+  - set: {DigitalOutput_2: true}   # socket_bryggers
+  - wait: 1
+  - set: {DigitalOutput_2: false}
+  - set: {DigitalOutput_3: true}   # light_driveway
+  - wait: 1
+  - set: {DigitalOutput_3: false}
+  - set: {DigitalOutput_4: true}   # socket_vaerksted
+  - wait: 1
+  - set: {DigitalOutput_4: false}
+
+  # ---- MIO analog outputs (spare), 5000 mV = 5 V ----
+  - set: {AnalogOutput_1: 5000}
+  - wait: 1
+  - set: {AnalogOutput_1: 0}
+  - set: {AnalogOutput_2: 5000}
+  - wait: 1
+  - set: {AnalogOutput_2: 0}
+  - set: {AnalogOutput_3: 5000}
+  - wait: 1
+  - set: {AnalogOutput_3: 0}
+  - set: {AnalogOutput_4: 5000}
+  - wait: 1
+  - set: {AnalogOutput_4: 0}
+  - set: {AnalogOutput_5: 5000}
+  - wait: 1
+  - set: {AnalogOutput_5: 0}
+  - set: {AnalogOutput_6: 5000}
+  - wait: 1
+  - set: {AnalogOutput_6: 0}
+  - set: {AnalogOutput_7: 5000}
+  - wait: 1
+  - set: {AnalogOutput_7: 0}
+  - set: {AnalogOutput_8: 5000}
+  - wait: 1
+  - set: {AnalogOutput_8: 0}
