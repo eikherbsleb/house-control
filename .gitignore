@@ -8,6 +8,10 @@ Thumbs.db
 .env
 *.local
 
+# Python caches and local RevPi backups
+__pycache__/
+!revpi/backups/
+
 # Secrets
 secrets.yaml
 secrets.yml
@@ -15,6 +19,6 @@ secrets.yml
 *.pem
 
 # Logs and runtime data
-*.log
-operations/logs/*
+!*.log
+!operations/logs/*
 !operations/logs/.gitkeep

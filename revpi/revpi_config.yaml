@@ -1,0 +1,38 @@
+# Revolution Pi utility settings. Never store passwords or keys here.
+
+system:
+  # Must match the RevPi's own hostname, or remote commands stop.
+  hostname: RevPi180216
+  ip_address: 192.168.86.70
+  # Existing SSH account; the password is typed at the SSH prompt.
+  ssh_user: pi
+
+paths:
+  # Active PiCtory configuration on the RevPi.
+  pictory_config: /etc/revpi/config.rsc
+  # Relative paths are relative to the script directory.
+  backup_directory: ./backups
+
+# Expected modules. address is the PiBridge position; type_id is from piTest -d.
+modules:
+  - name: core_se
+    type: RevPi Core SE
+    address: 0
+    type_id: 95
+  - name: mio_1
+    type: RevPi MIO
+    address: 32
+    type_id: 118
+  - name: dio_1
+    type: RevPi DIO
+    address: 33
+    type_id: 96
+  - name: dio_2
+    type: RevPi DIO
+    address: 34
+    type_id: 96
+
+logging:
+  level: INFO
+  # Appends to revpi_setup.log in the backup directory.
+  log_to_file: true
