@@ -1,0 +1,112 @@
+# Settings for house_mqtt.py. Never store passwords or tokens here;
+# the script keeps those in secrets.yaml, which Git ignores.
+
+default_site: htk59
+
+sites:
+  htk59:  # test setup
+    ha:
+      url: http://192.168.86.94  # add the port if not 80, e.g. :8123
+      mqtt_port: 1883
+    revpi:
+      host: 192.168.86.70
+      user: pi
+      hostname: RevPi180216  # the script stops if the device has another name
+  # ua2:  (same keys as htk59)
+
+mqtt:
+  base_topic: house
+  username: revpi  # broker login used by the RevPi and by this script
+  send_interval: 5  # seconds between full state reports from the RevPi
+
+test_on_seconds: 3  # how long the tests keep an output switched
+
+# type: light, switch or button.
+# name: used in Home Assistant. io: the variable name in PiCtory now.
+# The io names follow wiring/connection-table.md.
+# MIO digital channels 2-4 must be set to digital output (IO_Mode_2 to 4) in
+# PiCtory. The script cannot check this.
+channels:
+  # Ceiling lights
+  - {name: light_rum1, type: light, io: O_1, label: Light Rum1}
+  - {name: light_rum2, type: light, io: O_2, label: Light Rum2}
+  - {name: light_rum3, type: light, io: O_3, label: Light Rum3}
+  - {name: light_koekken, type: light, io: O_4, label: Light Køkken}
+  - {name: light_alrum, type: light, io: O_5, label: Light Alrum}
+  - {name: light_stue, type: light, io: O_6, label: Light Stue}
+  - {name: light_sovevaer, type: light, io: O_7, label: Light Soveværelse}
+  - {name: light_boernebad, type: light, io: O_8, label: Light Børnebad}
+  - {name: light_voksenbad, type: light, io: O_9, label: Light Voksenbad}
+  - {name: light_entre, type: light, io: O_10, label: Light Entre}
+  - {name: light_bryggers, type: light, io: O_11, label: Light Bryggers}
+  - {name: light_vaerksted, type: light, io: O_12, label: Light Værksted}
+  # Outdoor lights, controlled from Home Assistant only
+  - {name: light_terrace_west, type: light, io: O_13_i04, label: Light Terrace West}
+  - {name: light_terrace_east, type: light, io: O_14_i04, label: Light Terrace East}
+  - {name: light_driveway, type: light, io: DigitalOutput_3, label: Light Driveway}
+  # 230 V sockets
+  - {name: socket_rum1, type: switch, io: O_1_i04, label: Socket Rum1}
+  - {name: socket_rum2, type: switch, io: O_2_i04, label: Socket Rum2}
+  - {name: socket_rum3, type: switch, io: O_3_i04, label: Socket Rum3}
+  - {name: socket_koekken, type: switch, io: O_4_i04, label: Socket Køkken}
+  - {name: socket_alrum, type: switch, io: O_5_i04, label: Socket Alrum}
+  - {name: socket_stue, type: switch, io: O_6_i04, label: Socket Stue}
+  - {name: socket_sovevaer, type: switch, io: O_7_i04, label: Socket Soveværelse}
+  - {name: socket_boernebad, type: switch, io: O_8_i04, label: Socket Børnebad}
+  - {name: socket_voksenbad, type: switch, io: O_9_i04, label: Socket Voksenbad}
+  - {name: socket_entre, type: switch, io: O_10_i04, label: Socket Entre}
+  - {name: socket_bryggers, type: switch, io: DigitalOutput_2, label: Socket Bryggers}
+  - {name: socket_vaerksted, type: switch, io: DigitalOutput_4, label: Socket Værksted}
+  # Push buttons
+  - {name: btn_rum1_1, type: button, io: I_1}
+  - {name: btn_rum1_2, type: button, io: I_2}
+  - {name: btn_rum2_1, type: button, io: I_3}
+  - {name: btn_rum2_2, type: button, io: I_4}
+  - {name: btn_rum3_1, type: button, io: I_5}
+  - {name: btn_rum3_2, type: button, io: I_6}
+  - {name: btn_koekken_1, type: button, io: I_7}
+  - {name: btn_koekken_2, type: button, io: I_8}
+  - {name: btn_alrum_1, type: button, io: I_9}
+  - {name: btn_alrum_2, type: button, io: I_10}
+  - {name: btn_stue_1, type: button, io: I_11}
+  - {name: btn_stue_2, type: button, io: I_12}
+  - {name: btn_sovevaer_1, type: button, io: I_13}
+  - {name: btn_sovevaer_2, type: button, io: I_14}
+  - {name: btn_boernebad_1, type: button, io: I_1_i04}
+  - {name: btn_boernebad_2, type: button, io: I_2_i04}
+  - {name: btn_voksenbad_1, type: button, io: I_3_i04}
+  - {name: btn_voksenbad_2, type: button, io: I_4_i04}
+  - {name: btn_entre_1, type: button, io: I_5_i04}
+  - {name: btn_entre_2, type: button, io: I_6_i04}
+  - {name: btn_bryggers_1, type: button, io: I_7_i04}
+  - {name: btn_bryggers_2, type: button, io: I_8_i04}
+  - {name: btn_vaerksted_1, type: button, io: I_9_i04}
+  - {name: btn_vaerksted_2, type: button, io: I_10_i04}
+
+# A press of a button toggles the light or switch.
+# In every room, button 1 is the ceiling light and button 2 the socket.
+actions:
+  - {button: btn_rum1_1, toggle: light_rum1}
+  - {button: btn_rum1_2, toggle: socket_rum1}
+  - {button: btn_rum2_1, toggle: light_rum2}
+  - {button: btn_rum2_2, toggle: socket_rum2}
+  - {button: btn_rum3_1, toggle: light_rum3}
+  - {button: btn_rum3_2, toggle: socket_rum3}
+  - {button: btn_koekken_1, toggle: light_koekken}
+  - {button: btn_koekken_2, toggle: socket_koekken}
+  - {button: btn_alrum_1, toggle: light_alrum}
+  - {button: btn_alrum_2, toggle: socket_alrum}
+  - {button: btn_stue_1, toggle: light_stue}
+  - {button: btn_stue_2, toggle: socket_stue}
+  - {button: btn_sovevaer_1, toggle: light_sovevaer}
+  - {button: btn_sovevaer_2, toggle: socket_sovevaer}
+  - {button: btn_boernebad_1, toggle: light_boernebad}
+  - {button: btn_boernebad_2, toggle: socket_boernebad}
+  - {button: btn_voksenbad_1, toggle: light_voksenbad}
+  - {button: btn_voksenbad_2, toggle: socket_voksenbad}
+  - {button: btn_entre_1, toggle: light_entre}
+  - {button: btn_entre_2, toggle: socket_entre}
+  - {button: btn_bryggers_1, toggle: light_bryggers}
+  - {button: btn_bryggers_2, toggle: socket_bryggers}
+  - {button: btn_vaerksted_1, toggle: light_vaerksted}
+  - {button: btn_vaerksted_2, toggle: socket_vaerksted}

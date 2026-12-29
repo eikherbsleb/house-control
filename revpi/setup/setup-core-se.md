@@ -190,8 +190,9 @@ configuring PiCtory does **not** automatically create Home Assistant entities.
 Verify that Home Assistant remains reachable at
 `http://192.168.86.44:8123`, and confirm both devices are on the intended LAN.
 
-MQTT is one possible integration, not yet configured or selected for this
-project. The [Home Assistant MQTT documentation](https://www.home-assistant.io/integrations/mqtt/)
+MQTT is used for the first test setup; the
+[MQTT script](../../scripts/mqtt/README.md) sets it up and tests it, and lists
+its limits. The [Home Assistant MQTT documentation](https://www.home-assistant.io/integrations/mqtt/)
 describes setting up a broker and integration; the
 [RevPi MQTT client documentation](https://revolutionpi.com/en/docs/revpi-mqtt-client)
 describes its PiCtory virtual device and prerequisites. A broker, credentials,

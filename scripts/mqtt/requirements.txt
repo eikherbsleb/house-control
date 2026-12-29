@@ -1,0 +1,4 @@
+paho-mqtt>=2,<3
+PyYAML>=6.0,<7
+requests>=2.31,<3
+websockets>=14,<16

@@ -6,3 +6,4 @@ This folder contains automation scripts for installation and maintenance.
 - `backup/` - Backup scripts
 - `restore/` - Restore scripts
 - `maintenance/` - Routine maintenance scripts
+- `mqtt/` - [Set up, deploy and test MQTT between Home Assistant and the RevPi](mqtt/README.md)

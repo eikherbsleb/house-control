@@ -1,0 +1,7 @@
+Address  PiCtory        Detected         Status
+0        RevPi Core SE  RevPi Core V1.2  OK
+32       RevPi MIO      RevPi MIO V1.2   OK
+33       RevPi DIO      RevPi DIO V1.5   OK
+34       RevPi DIO      RevPi DIO V1.5   OK
+
+Problems: none
